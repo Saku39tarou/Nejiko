@@ -1,0 +1,24 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class SimpleFollow : MonoBehaviour
+{
+	Vector3 diff;
+
+	[SerializeField] GameObject target;
+	[SerializeField] float followSpeed;
+
+	private void Start()
+	{
+		diff = target.transform.position - transform.position;
+	}
+
+	private void LateUpdate()
+	{
+		transform.position = Vector3.Lerp(
+			transform.position,
+			target.transform.position - diff,
+			Time.deltaTime * followSpeed);
+	}
+}
